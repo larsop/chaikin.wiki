@@ -1,6 +1,6 @@
-Welcome to the chaikin wiki!
+Welcome 
 
-We use this [chaikinSmoothLineComplex](https://github.com/larsop/chaikin/blob/master/src/chaikinSmoothLineComplex.sql) smoothing code in another project where we simplify polygon(from raster) datasets with overlaps and gaps.
+We use this at nibio.no code together with Postgis Topology to clean up and simlify messy polygons from rasters that cotains gaps and and overlaps. We are running postgis 2.4 in production and we use a more complicated function than standard Chaikin.
 
 We started out by using Douglas Peucker, but that did not give us a acceptable result. 
 
