@@ -7,7 +7,7 @@ We are running postgis 2.4 in production and we use a more complicated function 
 
 We started out by using Douglas Peucker, but that did not give us a acceptable result. 
 
-Knut Bjørkelo at Nibio suggested that we should test Chaikins method in addition to Doughles Peucker. So we made this [chaikinSmoothLineSimple](https://github.com/larsop/chaikin/blob/master/src/chaikinSmoothLineSimple.sql) simple  function for postgis 2.4 and that worked quite well to remove spikes and we get nice smooth lines. 
+Knut Bjørkelo at Nibio suggested that we should test Chaikins method in addition to Doughles Peucker. So we made this [chaikinSmoothLineSimple](https://github.com/larsop/chaikin/blob/master/src/chaikinSmoothLineSimple.sql) simple  function that worked quite well to remove spikes and we get nice smooth lines. 
 
 The problems related to this simple method was that corner on big squares was cut and we added many unnecessary points, which we had to remove later. 
 
