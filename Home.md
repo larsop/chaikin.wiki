@@ -1,6 +1,9 @@
 Welcome 
 
-We use this at nibio.no code together with Postgis Topology to clean up and simlify messy polygons from rasters that cotains gaps and and overlaps. We are running postgis 2.4 in production and we use a more complicated function than standard Chaikin.
+We use Chaikin smooth methods at nibio.no code together with Postgis Topology to clean up and simlify messy polygons from rasters that cotains gaps and and overlaps. 
+
+We are running postgis 2.4 in production and we use a more complicated function than standard Chaikin. (https://postgis.net/docs/manual-dev/ST_ChaikinSmoothing.html is for 2.5 and in addition we needed a more complex version)
+
 
 We started out by using Douglas Peucker, but that did not give us a acceptable result. 
 
@@ -16,7 +19,7 @@ The basic input is big vector datasets based on raster images and we do the foll
 - Smooth lines
 - Snap lines together (Remove overlaps and gaps)
 
-We use Postgis Topology as key technology in this process using topology.ST_ChangeEdgeGeom with the result from chaikinSmoothLineComplex
+We use Postgis Topology as key technology in this process using topology.ST_ChangeEdgeGeom with the result from chaikinSmoothLineComplex and thats why we only implemented this for simple lines.
 
 To handle big datasets (unlimited) we use https://github.com/larsop/content_balanced_grid .
 
